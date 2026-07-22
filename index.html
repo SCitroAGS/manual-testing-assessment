@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AGSi Platform QA Slots</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ── Name-entry overlay ── -->
+<!--div id="nameOverlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <div class="overlay-card">
+    <span class="oc-logo" aria-hidden="true">🎰</span>
+    <h2 id="overlayTitle">Welcome, Tester</h2>
+    <p>Please enter your name to begin the QA assessment session.</p>
+    <div class="overlay-input-wrap">
+      <input
+        type="text"
+        id="testerNameInput"
+        placeholder="Your full name"
+        maxlength="60"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Your name"
+        aria-required="true"
+      />
+    </div>
+    <button id="nameSubmitBtn" disabled>Start Session</button>
+    <div class="overlay-error" id="overlayError" aria-live="polite"></div>
+  </div>
+</div-->
+
+<!-- ── Tab navigation bar ── -->
+<nav class="tab-bar" role="tablist" aria-label="Application sections">
+  <button class="tab-btn active" id="tab-game" role="tab" aria-selected="true"
+          aria-controls="panel-game" onclick="switchTab('game')">
+    <span class="tab-pip"></span>🎰 Game
+  </button>
+  <button class="tab-btn" id="tab-assignment" role="tab" aria-selected="false"
+          aria-controls="panel-assignment" onclick="switchTab('assignment')">
+    <span class="tab-pip"></span>📋 Requirements
+  </button>
+</nav>
+
+<!-- ── Game tab panel ── -->
+<div id="panel-game" class="tab-panel active" role="tabpanel" aria-labelledby="tab-game">
+<div class="page">
+  <div class="disclaimer"><strong>Demonstration Only:</strong> This slot machine is a QA assessment exercise for testing purposes only. No actual wagers, payouts, or real-money gambling are allowed.</div>
+  <div class="layout">
+    <section class="machine-card">
+      <div class="header">
+        <div>
+          <h1 class="title"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJib2x0RyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZjhjMDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZTA0MDAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cG9seWdvbiBwb2ludHM9IjM4LDQgMTgsMzMgMjksMzMgMjAsNTYgNDQsMjcgMzIsMjciIGZpbGw9InVybCgjYm9sdEcpIi8+CiAgPHRleHQgeD0iNTIiIHk9IjQ3IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIgogICAgICAgIGZvbnQtc2l6ZT0iNDIiIGZpbGw9IndoaXRlIiBsZXR0ZXItc3BhY2luZz0iLTEiPkFHUzwvdGV4dD4KPC9zdmc+" alt="AGS logo">AGSi Platform QA Slots</h1>
+          <p class="subtitle">Single-file assessment with 9 paylines, animated reel stops, history tracking, embedded audio, and reel-stop prize testing tools.  Version: 1.2.3.4</p>
+        </div>
+        <div class="badge">All 9 paylines active</div>
+      </div>
+      <div class="machine-shell" id="machineShell">
+        <div class="display-panel">
+          <div class="reels" id="reels">
+            <div class="reel" id="reel0"><div class="reel-strip" id="strip0"></div></div>
+            <div class="reel" id="reel1"><div class="reel-strip" id="strip1"></div></div>
+            <div class="reel" id="reel2"><div class="reel-strip" id="strip2"></div></div>
+            <svg class="payline-overlay" id="paylineOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="controls">
+            <div class="bet-controls">
+              <span class="badge">Bet</span>
+              <button class="btn-chip" id="betDown" aria-label="Decrease bet">−</button>
+              <div class="bet-display" id="betDisplay">1</div>
+              <button class="btn-chip" id="betUp" aria-label="Increase bet">+</button>
+            </div>
+            <div class="action-controls">
+              <button class="btn-primary" id="spinBtn">Spin</button>
+              <button class="btn-secondary" id="resetBtn">Reset</button>
+            </div>
+          </div>
+          <div class="status-bar">
+            <div class="stat"><span class="stat-label">Balance</span><div class="stat-value" id="balanceValue">100</div></div>
+            <div class="stat"><span class="stat-label">Last Win</span><div class="stat-value" id="lastWinValue">0</div></div>
+            <div class="stat"><span class="stat-label">Spin Count</span><div class="stat-value" id="spinCountValue">0</div></div>
+            <div class="stat"><span class="stat-label">Hit Lines</span><div class="stat-value" id="hitLinesValue">0</div></div>
+          </div>
+          <div class="message info" id="message">Adjust the bet with + and −, then spin. Three matching symbols on any active payline pays according to the paytable.</div>
+        </div>
+      </div>
+    </section>
+    <aside class="side-card">
+      <div>
+        <h2>9 Paylines</h2>
+        <div class="line-list" id="lineList"></div>
+      </div>
+      <div>
+        <h2>Prize Testing</h2>
+        <div class="line-list">
+          <div class="line-item" style="display:block;">
+            <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:8px; margin-bottom:10px;">
+              <select id="forceReel0" aria-label="Force reel 1 symbol"></select>
+              <select id="forceReel1" aria-label="Force reel 2 symbol"></select>
+              <select id="forceReel2" aria-label="Force reel 3 symbol"></select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-secondary" id="applyForceBtn" type="button">Apply Forced Stops</button>
+              <button class="btn-secondary" id="clearForceBtn" type="button">Clear Forced Stops</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <section class="section-card">
+    <h2>Game Rules</h2>
+    <ul class="rules">
+      <li>This is a classic 3×3 slot machine with 3 reels and 3 visible rows.</li>
+      <li>All 9 paylines are active on every spin.</li>
+      <li>Bet values are fixed to 1, 2, 5, 10, and 25, controlled only with the + and − buttons.</li>
+      <li>The total wager for a spin is the current selected bet.</li>
+      <li>Three matching symbols on any payline pay the listed 3-of-a-kind payout multiplied by the selected bet.</li>
+      <li>Multiple paylines can win on the same spin and all qualifying line wins are added together.</li>
+      <li>Reels spin left to right and stop one after another within a 3-second total spin sequence.</li>
+      <li>Winning reels and paylines are highlighted and accompanied by a short celebration effect.</li>
+    </ul>
+  </section>
+  <section class="section-card">
+    <h2>Paytable</h2>
+    <table>
+      <thead><tr><th>Symbol</th><th>3-of-a-kind payout</th><th>Payline color indicator</th></tr></thead>
+      <tbody id="paytableBody"></tbody>
+    </table>
+  </section>
+  <section class="section-card">
+    <h2>Game History</h2>
+    <div class="history-toolbar">
+      <div class="badge" id="historyLabel">Showing last 5 spins</div>
+      <label><span class="badge">History Filter</span>
+        <select id="historyFilter" aria-label="History filter">
+          <option value="5">Last 5</option>
+          <option value="10">Last 10</option>
+          <option value="15">Last 15</option>
+          <option value="20">Last 20</option>
+        </select>
+      </label>
+    </div>
+    <div class="history-wrap">
+      <table>
+        <thead><tr><th>Timestamp</th><th>Starting Balance</th><th>Ending Balance</th><th>Bet Amount</th><th>Win Amount</th><th>Reel Result (3×3)</th><th>Paylines Hit</th></tr></thead>
+        <tbody id="historyBody"><tr><td colspan="7" style="color: var(--muted);">No spins yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div><!-- /.page -->
+</div><!-- /#panel-game -->
+
+<!-- ── Assignment tab panel ── -->
+<div id="panel-assignment" class="tab-panel" role="tabpanel" aria-labelledby="tab-assignment">
+<div class="assignment-page">
+  <div class="assignment-body">
+
+    <h1>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjcgMjkwIiB3aWR0aD0iMjY3IiBoZWlnaHQ9IjI5MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvbHRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmOGMwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNlMDQwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwb2x5Z29uIHBvaW50cz0iMTc1LDEwIDc1LDE1NSAxMzUsMTU1IDkwLDI4MCAyMDAsMTI1IDEzNSwxMjUiIGZpbGw9InVybCgjYm9sdEdyYWQpIi8+Cjwvc3ZnPg==" alt="bolt">
+      QA Assessment Assignment: AGSi Platform QA Slots
+    </h1>
+
+    <hr>
+
+    <h2>Overview</h2>
+    <p>You are provided with a self-contained HTML file representing a slot machine game. This application is intended to simulate a simplified casino-style slot experience for testing purposes.</p>
+    <p>Your task is to evaluate the application from a quality assurance perspective and identify any issues, inconsistencies, or unexpected behaviors.</p>
+
+    <hr>
+
+    <h2>Important Notice</h2>
+    <div class="notice-box">
+      This application is for <strong>demonstration and testing purposes only</strong>.<br>
+      It does <strong>not support real-money wagering or payouts</strong>.
+    </div>
+
+    <hr>
+
+    <h2>Objective</h2>
+    <p>Assess the functionality, usability, and overall behavior of the slot machine application. Document any defects or observations discovered during your testing.</p>
+
+    <hr>
+
+    <h2>Scope of Testing</h2>
+    <p>You should test all visible and interactive components of the application, including but not limited to:</p>
+    <ul>
+      <li>Game mechanics</li>
+      <li>User interface behavior</li>
+      <li>Data accuracy</li>
+      <li>Visual consistency</li>
+      <li>System responses to user actions</li>
+    </ul>
+
+    <hr>
+
+    <h2>Functional Requirements</h2>
+    <p>The application is expected to behave according to the following:</p>
+
+    <div class="req-grid">
+
+      <div class="req-card">
+        <h4>🎮 Game Structure</h4>
+        <ul>
+          <li>The game is a <strong>3×3 slot machine</strong></li>
+          <li>There are <strong>3 reels and 3 visible rows</strong></li>
+          <li>There are <strong>9 active paylines</strong>, evaluated every spin</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🧮 Betting System</h4>
+        <ul>
+          <li>Bet values restricted to: <strong>1, 2, 5, 10, 25</strong></li>
+          <li>Adjusted only via <strong>+</strong> and <strong>−</strong> buttons</li>
+          <li>No manual bet input allowed</li>
+          <li>Must not exceed defined min/max limits</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🎞 Reel Behavior</h4>
+        <ul>
+          <li>Reels spin <strong>left to right</strong></li>
+          <li>Each reel stops <strong>sequentially</strong></li>
+          <li>Total spin duration ~<strong>3 seconds</strong></li>
+          <li>Animation includes motion, blur, and deceleration</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🧮 Payout Evaluation</h4>
+        <ul>
+          <li>Wins based on matching symbols across paylines</li>
+          <li>Multiple paylines can win per spin</li>
+          <li>Total win is sum of all qualifying lines</li>
+          <li>Winning reels and paylines must be highlighted</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>📊 Game Feedback</h4>
+        <ul>
+          <li>Displays: balance, last win, spin count, hit lines</li>
+          <li>Message area shows spin status and win/loss outcomes</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>📜 Rules &amp; Paytable</h4>
+        <ul>
+          <li>Rules section must be visible and readable</li>
+          <li>Paytable must show each symbol and payout values</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>📑 Game History</h4>
+        <ul>
+          <li>Tracks: timestamp, starting/ending balance, bet, win, reel results, paylines hit</li>
+          <li>Dropdown filter: Last 5, 10, 15, or 20 spins</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🧪 Prize Testing Tool</h4>
+        <ul>
+          <li>Force reel outcomes per reel</li>
+          <li>Apply and clear forced settings</li>
+          <li>Affects subsequent spins only</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Non-Functional Requirements</h2>
+
+    <div class="req-grid">
+
+      <div class="req-card">
+        <h4>⚡ Performance</h4>
+        <ul>
+          <li>No noticeable input delay</li>
+          <li>Animations run smoothly</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🎨 Usability &amp; UX</h4>
+        <ul>
+          <li>Interface is intuitive and easy to use</li>
+          <li>Controls are clearly labeled</li>
+          <li>Feedback is understandable</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🎯 Visual Consistency</h4>
+        <ul>
+          <li>Symbols, paylines, and UI elements display consistently</li>
+          <li>Colors and highlights match their intended meaning</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>♿ Accessibility</h4>
+        <ul>
+          <li>Controls operable via standard input methods</li>
+          <li>Text is readable and clearly distinguishable</li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h4>🔊 Audio Behavior</h4>
+        <ul>
+          <li>Sound effects trigger appropriately</li>
+          <li>No excessive overlap</li>
+          <li>Proportionate to user actions</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Defect Reporting Instructions</h2>
+    <p>All defects should be documented as they would be in a standard defect tracking system such as <strong>Jira</strong>. Ensure your reports are clear, complete, and suitable for engineering review.</p>
+
+    <hr>
+
+    <h2>Submission Expectations</h2>
+    <div class="submission-box">
+      <ul>
+        <li>A list of identified defects</li>
+        <li>Any notable observations or questions</li>
+        <li>Optional: suggestions for improvement</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Final Notes</h2>
+    <p>This assessment is designed to evaluate:</p>
+    <ul>
+      <li><strong>Attention to detail</strong></li>
+      <li><strong>Analytical thinking</strong></li>
+      <li><strong>Ability to question assumptions</strong></li>
+      <li><strong>Communication clarity</strong></li>
+    </ul>
+    <p>There is no requirement to use any specific testing methodology — use your professional judgment.</p>
+
+  </div>
+</div>
+</div><!-- /#panel-assignment -->
+
+<!-- ── Audio elements ── -->
+<audio id="audioSpinClick" preload="auto" src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP//AAD//wAA//8AAP//AAD//wAA"></audio>
+<audio id="audioReelStop" preload="auto" src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAA////AAAA////AAAA////AAAA"></audio>
+<audio id="audioWin" preload="auto" src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP8AAP8AAP8AAP8AAP8AAP8A"></audio>
+<audio id="audioButton" preload="auto" src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP//AP//AP//AP//AP//AP//"></audio>
+
+<script src="js/script.js"></script>
+</body>
+</html>
